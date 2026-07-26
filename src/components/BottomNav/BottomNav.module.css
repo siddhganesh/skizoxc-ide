@@ -1,0 +1,139 @@
+.nav {
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  padding: 0 var(--space-1);
+  padding-bottom: var(--safe-bottom);
+  height: calc(var(--bottom-nav-height) + var(--safe-bottom));
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+  /* Frosted glass effect */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.tabs {
+  display: flex;
+  flex: 1;
+  justify-content: space-around;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  min-width: 56px;
+  min-height: 52px;
+  color: var(--text-muted);
+  position: relative;
+  transition: color var(--transition), background var(--transition);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tab:active { transform: scale(0.92); }
+
+.tab.active {
+  color: var(--accent-purple);
+}
+
+/* Run tab special styling */
+.tab.runTab {
+  position: relative;
+}
+
+.tab.runTab .icon {
+  background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(34,197,94,0.12));
+  border-radius: var(--radius-md);
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab.runTab.active .icon {
+  background: linear-gradient(135deg, rgba(34,197,94,0.25), rgba(6,182,212,0.2));
+  box-shadow: var(--glow-green);
+}
+
+.tab.runTab.active { color: var(--accent-green); }
+
+.icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition);
+}
+
+.tab.active .icon {
+  transform: scale(1.1);
+}
+
+/* Running dot indicator */
+.runningDot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  border: 2px solid var(--bg-surface);
+  animation: pulse-dot 1s ease-in-out infinite;
+}
+
+.pulsing {
+  animation: pulsing 1.2s ease-in-out infinite;
+}
+
+@keyframes pulsing {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Active pill underline */
+.activePill {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  border-radius: var(--radius-full);
+  animation: fadeIn 0.2s ease;
+}
+
+/* Theme toggle */
+.themeToggle {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: background var(--transition), transform var(--transition);
+  touch-action: manipulation;
+}
+
+.themeToggle:active { transform: scale(0.88); }
+.themeToggle:hover { background: var(--bg-hover); }
