@@ -1,0 +1,18 @@
+# Logs & dependencies
+node_modules/
+dist/
+.output/
+*.log
+
+# Editor & IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+.DS_Store
+Thumbs.db
